@@ -72,7 +72,7 @@ Fraction Fraction::operator+(const Fraction& o) const
 
 ## 빠른 시작
 
-필요한 것: Python 3.9+, g++ (추가 패키지 없음)
+필요한 것: Python 3.10+, g++ (추가 패키지 없음)
 
 ```bash
 git clone https://github.com/estherP23/cpp-quiz-autograder.git
@@ -125,7 +125,7 @@ pip install pytest
 python -m pytest -q
 ```
 
-GitHub Actions에서 Python 3.9 / 3.12로 테스트하고, 예제 퀴즈를 채점한 리포트(`report.html`)를 artifact로 올립니다. Canvas 연동 테스트는 로컬에 띄운 가짜 서버로 페이지네이션, 미제출자 제외, dry run, "200을 돌려줬지만 반영되지 않은 입력"의 검출과 재전송까지 확인합니다.
+GitHub Actions에서 Python 3.10 / 3.13으로 테스트하고, 예제 퀴즈를 채점한 리포트(`report.html`)를 artifact로 올립니다. Canvas 연동 테스트는 로컬에 띄운 가짜 서버로 페이지네이션, 미제출자 제외, dry run, "200을 돌려줬지만 반영되지 않은 입력"의 검출과 재전송까지 확인합니다.
 
 ## 개인정보
 
