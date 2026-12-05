@@ -1,0 +1,13 @@
+# grading data never goes into git: student answers, names, scores
+work/
+*.jsonl
+roster.json
+overrides.json
+results.csv
+report.html
+config/sections.json
+.env
+
+__pycache__/
+*.pyc
+.pytest_cache/

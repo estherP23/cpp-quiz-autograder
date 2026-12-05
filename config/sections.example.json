@@ -1,0 +1,7 @@
+{
+  "base_url": "https://canvas.example.edu",
+  "sections": [
+    {"name": "section1", "course": 10001, "assignment": 200001},
+    {"name": "section2", "course": 10002, "assignment": 200002}
+  ]
+}

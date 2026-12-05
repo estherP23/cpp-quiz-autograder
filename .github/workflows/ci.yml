@@ -1,0 +1,29 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install pytest
+      - run: g++ --version
+      - run: python -m pytest -q
+      - name: Grade the example quiz
+        run: |
+          python -m autograder grade --rubric examples/fraction/rubric.json \
+            --submissions examples/fraction/submissions --out work/results.jsonl
+          python -m autograder report --results work/results.jsonl --out-dir work --title "Example"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: example-report
+          path: work/report.html

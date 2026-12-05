@@ -1,0 +1,10 @@
+<p>1 class Fraction</p><p>2 {</p><p>3 private:</p><p>4     int num, den;</p>
+<p>5     void simplify() {</p><p>6         if (den &lt; 0) { num = -num; den = -den; }</p>
+<p>7         int a = num &lt; 0 ? -num : num, b = den;</p><p>8         while (b != 0) { int t = a % b; a = b; b = t; }</p>
+<p>9         if (a &gt; 1) { num /= a; den /= a; }</p><p>10     }</p><p>11 public:</p>
+<p>12     Fraction(int n = 0, int d = 1) : num(n), den(d) { simplify(); }</p>
+<p>13     Fraction operator+(const Fraction&amp; o) const { return Fraction(num*o.den + o.num*den, den*o.den); }</p>
+<p>14     Fraction operator-(const Fraction&amp; o) const {</p><p>15         while (true) { }   // never returns</p><p>16     }</p>
+<p>17     Fraction operator*(const Fraction&amp; o) const { return Fraction(num*o.num, den*o.den); }</p>
+<p>18     bool operator==(const Fraction&amp; o) const { return num == o.num &amp;&amp; den == o.den; }</p>
+<p>19     Fraction reciprocal() const { return Fraction(den, num); }</p><p>20 };</p>

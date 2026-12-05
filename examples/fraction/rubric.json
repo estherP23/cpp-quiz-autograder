@@ -1,0 +1,31 @@
+{
+  "title": "예제 퀴즈 · Fraction 클래스",
+  "compile": {"cmd": ["g++", "-std=c++17", "-w", "-fpermissive"], "timeout": 30},
+  "run_timeout": 3,
+  "questions": [
+    {
+      "id": "q1",
+      "title": "Fraction 클래스의 미구현 함수 완성",
+      "key": "key.cpp",
+      "class": "Fraction",
+      "functions": [
+        {"id": "simplify", "match": "simplify", "name": "simplify()"},
+        {"id": "add",      "match": "operator\\s*\\+", "name": "operator+"},
+        {"id": "sub",      "match": "operator\\s*-(?!=)", "name": "operator-"},
+        {"id": "mul",      "match": "operator\\s*\\*", "name": "operator*"},
+        {"id": "eq",       "match": "operator\\s*==", "name": "operator=="},
+        {"id": "recip",    "match": "reciprocal", "name": "reciprocal()"}
+      ],
+      "checks": [
+        {"id": "add",      "label": "a + b",            "line_prefix": "[1] a + b =",          "expect": "5/6",  "points": 2,   "requires": ["add", "simplify"]},
+        {"id": "sub",      "label": "a - b",            "line_prefix": "[2] a - b =",          "expect": "1/6",  "points": 1,   "requires": ["sub", "simplify"]},
+        {"id": "mul",      "label": "a * b",            "line_prefix": "[3] a * b =",          "expect": "1/6",  "points": 1,   "requires": ["mul", "simplify"]},
+        {"id": "reduce",   "label": "Fraction(2,4)",    "line_prefix": "[4] Fraction(2,4) =",  "expect": "1/2",  "points": 1.5, "requires": ["simplify"]},
+        {"id": "sign",     "label": "Fraction(3,-6)",   "line_prefix": "[5] Fraction(3,-6) =", "expect": "-1/2", "points": 1.5, "requires": ["simplify"]},
+        {"id": "eq_true",  "label": "a == Fraction(2,4)", "line_prefix": "[6] a == Fraction(2,4)?", "expect": "yes", "points": 1, "requires": ["eq", "simplify"], "ignore_case": true},
+        {"id": "eq_false", "label": "a == b",           "line_prefix": "[7] a == b?",          "expect": "no",   "points": 1,   "requires": ["eq"], "ignore_case": true},
+        {"id": "recip",    "label": "b.reciprocal()",   "line_prefix": "[8] b.reciprocal() =", "expect": "3/1",  "points": 1,   "requires": ["recip"]}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+[project]
+name = "cpp-quiz-autograder"
+version = "0.1.0"
+description = "Compile-and-run autograder for C++ quizzes on Canvas LMS (HWP answer keys, forgiving partial credit, verified score upload)"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "Esther Park"}]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+autograder = "autograder.cli:main"
+
+[tool.setuptools]
+packages = ["autograder"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
